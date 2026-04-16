@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id          String @id @default(uuid())
+  firebaseId  String @unique
+  email       String
+  role        String @default("USER")
+
+  appointments Appointment[]
+}
+
+model Appointment {
+  id        String   @id @default(uuid())
+  userId    String
+  dateTime  DateTime
+  status    String   @default("BOOKED")
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model BlockedDate {
+  id     String   @id @default(uuid())
+  date   DateTime
+  reason String?
+}
